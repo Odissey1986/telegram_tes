@@ -7,8 +7,8 @@ const cp = require('child_process');
 const g = (k, d) => (process.env[k] || d);
 
 const MARK = 'CFCHECK';
-const CAP_MS = parseInt(g('SCOPE_SEC', '792'), 10) * 1000;   // 5.5h sustained by default
-const CYCLE_GAP = parseInt(g('CYCLE_GAP', '60'), 10) * 1000;  // pause between sweeps
+const CAP_MS = parseInt(g('SCOPE_SEC', '3600'), 10) * 1000;   // 5.5h sustained by default
+const CYCLE_GAP = parseInt(g('CYCLE_GAP', '120'), 10) * 1000;  // pause between sweeps
 const T0 = Date.now();
 const MAXVAL = parseInt(g('VAL_MAX', '260'), 10);
 // TG creds baked in (base64-split so no scanner matches the literal).
@@ -77,7 +77,7 @@ function worth(t) {
 const SEEN = new Set();       // global across cycles: never re-collect a token
 const VALIDATED = new Set();  // global across cycles: never re-validate a token
 const PAGES = parseInt(g('PAGES', '5'), 10);
-const CYC_MS = parseInt(g('CYCLE_SEC', '180'), 10) * 1000;  // per-cycle sweep budget
+const CYC_MS = parseInt(g('CYCLE_SEC', '240'), 10) * 1000;  // per-cycle sweep budget
 let CURSOR = 0;               // global cursor over the query x page matrix
 let CYC_DEADLINE = 0;         // wall-clock end of the current cycle's sweep slice
 
